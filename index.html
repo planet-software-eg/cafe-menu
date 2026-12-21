@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0c0d10" />
+<title>كافيه — المنيو</title>
+<meta name="description" content="منيو الكافيه: قهوة، مشروبات باردة، عصائر، شاي وأعشاب، حلويات وساندوتشات." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0c0d10;
+    --bg-soft:#12141a;
+    --card:#151821;
+    --line:#242832;
+    --ink:#f3f4f6;
+    --muted:#9aa1ad;
+    --accent:#f2b544;
+    --accent-ink:#1a1205;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Almarai",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px 56px}
+
+  /* ---------- الهيدر ---------- */
+  header.brand{
+    padding:34px 0 20px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .mark{
+    width:46px;height:46px;flex:0 0 46px;
+    border-radius:14px;
+    background:linear-gradient(160deg,#f7c96b,#e19a20);
+    color:var(--accent-ink);
+    display:grid;place-items:center;
+    font-weight:800;font-size:20px;
+    box-shadow:0 6px 18px rgba(242,181,68,.18);
+  }
+  .brand-text h1{
+    margin:0;
+    font-size:27px;
+    font-weight:800;
+    letter-spacing:-.2px;
+    line-height:1.25;
+  }
+  .brand-text p{
+    margin:3px 0 0;
+    color:var(--muted);
+    font-size:13.5px;
+  }
+
+  /* ---------- الشريط الثابت ---------- */
+  .bar{
+    position:sticky;
+    top:0;
+    z-index:30;
+    background:rgba(12,13,16,.92);
+    backdrop-filter:saturate(140%) blur(12px);
+    -webkit-backdrop-filter:saturate(140%) blur(12px);
+    padding:10px 0 10px;
+    border-bottom:1px solid var(--line);
+    margin:0 -18px;
+    padding-inline:18px;
+  }
+  .search{
+    position:relative;
+  }
+  .search input{
+    width:100%;
+    appearance:none;
+    background:var(--card);
+    border:1px solid var(--line);
+    color:var(--ink);
+    border-radius:12px;
+    padding:12px 42px 12px 14px;
+    font:inherit;
+    font-size:16px;
+    outline:none;
+  }
+  .search input::placeholder{color:#767d89}
+  .search input:focus{border-color:#3a3f4b;background:#171a23}
+  .search .ico{
+    position:absolute;
+    inset-inline-start:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#767d89;
+    pointer-events:none;
+    display:grid;place-items:center;
+  }
+  .chips{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:12px 0 2px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--muted);
+    border-radius:999px;
+    padding:8px 14px;
+    font:inherit;
+    font-size:13.5px;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip:active{transform:scale(.97)}
+  .chip[aria-current="true"]{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:var(--accent-ink);
+    font-weight:700;
+  }
+
+  /* ---------- الأقسام ---------- */
+  section.cat{padding-top:26px;scroll-margin-top:132px}
+  section.cat > h2{
+    margin:0 0 4px;
+    font-size:17.5px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  section.cat > h2::before{
+    content:"";
+    width:4px;height:18px;
+    border-radius:3px;
+    background:var(--accent);
+    display:inline-block;
+  }
+
+  ul.items{list-style:none;margin:0;padding:0}
+  li.item{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:baseline;
+    column-gap:14px;
+    padding:15px 0;
+    border-bottom:1px solid var(--line);
+  }
+  li.item:last-child{border-bottom:none}
+  .item-name{
+    font-weight:700;
+    font-size:16.5px;
+    line-height:1.4;
+  }
+  .item-desc{
+    grid-column:1 / -1;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.65;
+    margin-top:4px;
+  }
+  .price{
+    text-align:left;
+    min-width:62px;
+    font-weight:800;
+    font-size:16.5px;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+    color:var(--ink);
+  }
+  .price .cur{
+    font-size:11.5px;
+    font-weight:400;
+    color:var(--muted);
+    margin-inline-start:4px;
+  }
+
+  .empty{
+    display:none;
+    text-align:center;
+    color:var(--muted);
+    padding:48px 10px;
+    font-size:14.5px;
+  }
+  .empty.on{display:block}
+
+  footer{
+    margin-top:34px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    color:#767d89;
+    font-size:12.5px;
+    line-height:1.9;
+  }
+  footer strong{color:var(--muted);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <div class="mark" id="brandMark" aria-hidden="true">ك</div>
+    <div class="brand-text">
+      <h1 id="brandName">كافيه</h1>
+      <p id="brandTag">قهوة ومشروبات وحلويات</p>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="search">
+      <span class="ico" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+        </svg>
+      </span>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على حاجة…" aria-label="ابحث في المنيو" />
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="الأقسام"></div>
+  </div>
+
+  <main id="menu"></main>
+
+  <p class="empty" id="empty">مفيش حاجة بالاسم ده. جرّب كلمة تانية.</p>
+
+  <footer>
+    <div><strong>الأسعار بالجنيه المصري</strong> — شاملة الضريبة.</div>
+    <div>لو عايز تغيّر حاجة في المنيو، قول للكافيه.</div>
+  </footer>
+</div>
+
+<script>
+/* ==========================================================================
+   بيانات المنيو — عدّل من هنا وبس.
+   كل صنف: { category, name, desc, price }
+   - عشان تغيّر سعر: غيّر الرقم في price.
+   - عشان تضيف صنف: زوّد سطر جديد في نفس القسم.
+   - عشان تعمل قسم جديد: اكتب اسم القسم في category، وهيتعمل لوحده.
+   - عشان تغيّر اسم الكافيه: غيّر BRAND تحت.
+   ========================================================================== */
+const BRAND = {
+  name: "كافيه",
+  tagline: "قهوة ومشروبات وحلويات"
+};
+
+const MENU = [
+  /* ---------- قهوة ساخنة ---------- */
+  { category: "قهوة ساخنة", name: "إسبريسو", desc: "شوت بن مختص، تقيل ومركّز.", price: 45 },
+  { category: "قهوة ساخنة", name: "إسبريسو دوبل", desc: "شوتين على بعض، للي بيحب القهوة تعبانة.", price: 55 },
+  { category: "قهوة ساخنة", name: "ماكياتو", desc: "إسبريسو بحبّة رغوة حليب على الوش.", price: 55 },
+  { category: "قهوة ساخنة", name: "كابتشينو", desc: "إسبريسو ورغوة حليب مظبوطة، مش محروقة.", price: 65 },
+  { category: "قهوة ساخنة", name: "لاتيه", desc: "قهوة بحليب سخن ورغوة خفيفة.", price: 75 },
+  { category: "قهوة ساخنة", name: "فلات وايت", desc: "حليب أقل ورغوة ناعمة، طعم القهوة أوضح.", price: 80 },
+  { category: "قهوة ساخنة", name: "موكا ساخن", desc: "قهوة بالشوكولاتة والحليب، حلو شوية.", price: 85 },
+  { category: "قهوة ساخنة", name: "قهوة تركي", desc: "بن محوّج على الرمل، سادة أو سكر خفيف.", price: 50 },
+
+  /* ---------- مشروبات باردة ---------- */
+  { category: "مشروبات باردة", name: "آيس لاتيه", desc: "لاتيه على تلج، الحليب بارد مش مخفف.", price: 85 },
+  { category: "مشروبات باردة", name: "آيس أمريكانو", desc: "إسبريسو وتلج وشوية ماية، خفيف ومنعش.", price: 80 },
+  { category: "مشروبات باردة", name: "آيس كراميل ماكياتو", desc: "لاتيه بارد بصوص كراميل فوقه.", price: 95 },
+  { category: "مشروبات باردة", name: "آيس سبانيش لاتيه", desc: "لاتيه بحليب مكثّف محلى، حلو وناعم.", price: 95 },
+  { category: "مشروبات باردة", name: "فرابتشينو", desc: "قهوة مخفوقة بالتلج، طعمها قريب من الميلك شيك.", price: 90 },
+  { category: "مشروبات باردة", name: "آيس موكا", desc: "قهوة وشوكولاتة وتلج مع بعض.", price: 95 },
+  { category: "مشروبات باردة", name: "كولد برو", desc: "بن منقوع على البارد 18 ساعة، ناعم جدًا.", price: 85 },
+
+  /* ---------- عصائر ---------- */
+  { category: "عصائر", name: "عصير برتقان", desc: "برتقان طازة معصور في الحال.", price: 70 },
+  { category: "عصائر", name: "عصير مانجو", desc: "مانجو طبيعي، تقيل ومش محلى زيادة.", price: 80 },
+  { category: "عصائر", name: "عصير فراولة", desc: "فراولة طازة، بالحليب أو من غيره.", price: 70 },
+  { category: "عصائر", name: "ليمون بالنعناع", desc: "ليمون طازة ونعناع، منعش جدًا.", price: 60 },
+  { category: "عصائر", name: "عصير جوافة", desc: "جوافة طازة، طعمها زي البيت.", price: 65 },
+  { category: "عصائر", name: "كوكتيل فواكه", desc: "طبقات فواكه طازة مع بعض.", price: 85 },
+
+  /* ---------- شاي وأعشاب ---------- */
+  { category: "شاي وأعشاب", name: "شاي كشري", desc: "شاي مصري تقيل على الطريقة البلدية.", price: 30 },
+  { category: "شاي وأعشاب", name: "شاي أخضر", desc: "شاي أخضر بالنعناع.", price: 35 },
+  { category: "شاي وأعشاب", name: "شاي حليب", desc: "شاي بحليب سخن.", price: 40 },
+  { category: "شاي وأعشاب", name: "كركديه", desc: "سخن أو ساقع، على حسب طلبك.", price: 35 },
+  { category: "شاي وأعشاب", name: "ينسون", desc: "ينسون بالعسل، مريح للمعدة.", price: 35 },
+  { category: "شاي وأعشاب", name: "قرفة باللبن", desc: "حليب سخن بالقرفة.", price: 45 },
+
+  /* ---------- حلويات ---------- */
+  { category: "حلويات", name: "تشيز كيك لوتس", desc: "قطعة تشيز كيك بصوص لوتس.", price: 110 },
+  { category: "حلويات", name: "براوني بالشوكولاتة", desc: "براوني سخن مع صوص شوكولاتة.", price: 95 },
+  { category: "حلويات", name: "كرواسون بالزبدة", desc: "كرواسون طازة من الفرن.", price: 60 },
+  { category: "حلويات", name: "كوكيز شوكولاتة", desc: "قطعتين كوكيز طريين.", price: 65 },
+  { category: "حلويات", name: "تيراميسو", desc: "طبقات قهوة ومسكربوني.", price: 120 },
+  { category: "حلويات", name: "بسبوسة بالمكسرات", desc: "بسبوسة بلدي بالمكسرات.", price: 75 },
+
+  /* ---------- ساندوتشات ووجبات خفيفة ---------- */
+  { category: "ساندوتشات ووجبات خفيفة", name: "ساندوتش جبنة حلوم", desc: "حلوم مشوي مع طماطم وزعتر في عيش بلدي.", price: 95 },
+  { category: "ساندوتشات ووجبات خفيفة", name: "ساندوتش تونة", desc: "تونة مع مايونيز وخيار.", price: 90 },
+  { category: "ساندوتشات ووجبات خفيفة", name: "كرواسون تركي", desc: "كرواسون بجبنة تركية وطماطم.", price: 100 },
+  { category: "ساندوتشات ووجبات خفيفة", name: "ساندوتش فراخ مشوية", desc: "فراخ متبلة ومشوية مع صوص ثومية.", price: 120 },
+  { category: "ساندوتشات ووجبات خفيفة", name: "توست شكشوكة", desc: "بيض بصوص طماطم وفلفل.", price: 95 },
+  { category: "ساندوتشات ووجبات خفيفة", name: "بيتزا مارجريتا", desc: "بيتزا صغيرة بعجينة رقيقة وموتزاريلا.", price: 130 },
+  { category: "ساندوتشات ووجبات خفيفة", name: "بطاطس بالجبنة", desc: "بطاطس مقلية سخنة بصوص جبنة.", price: 85 }
+];
+/* ========================= نهاية البيانات ========================= */
+
+(function () {
+  "use strict";
+
+  var fmtPrice = function (n) {
+    return Number(n).toLocaleString("ar-EG", { useGrouping: false });
+  };
+
+  document.getElementById("brandName").textContent = BRAND.name;
+  document.getElementById("brandTag").textContent = BRAND.tagline;
+  document.getElementById("brandMark").textContent = (BRAND.name || "ك").trim().charAt(0);
+  document.title = BRAND.name + " — المنيو";
+
+  /* ترتيب الأقسام زي ما هي مكتوبة في البيانات */
+  var categories = [];
+  MENU.forEach(function (it) {
+    if (categories.indexOf(it.category) === -1) categories.push(it.category);
+  });
+
+  var menuEl = document.getElementById("menu");
+  var chipsEl = document.getElementById("chips");
+  var emptyEl = document.getElementById("empty");
+  var qEl = document.getElementById("q");
+
+  var sectionEls = {};
+
+  categories.forEach(function (cat, i) {
+    var id = "cat-" + i;
+
+    var section = document.createElement("section");
+    section.className = "cat";
+    section.id = id;
+
+    var h2 = document.createElement("h2");
+    h2.textContent = cat;
+    section.appendChild(h2);
+
+    var ul = document.createElement("ul");
+    ul.className = "items";
+
+    MENU.forEach(function (it) {
+      if (it.category !== cat) return;
+
+      var li = document.createElement("li");
+      li.className = "item";
+
+      var name = document.createElement("div");
+      name.className = "item-name";
+      name.textContent = it.name;
+
+      var price = document.createElement("div");
+      price.className = "price";
+      price.textContent = fmtPrice(it.price);
+      var cur = document.createElement("span");
+      cur.className = "cur";
+      cur.textContent = "ج.م";
+      price.appendChild(cur);
+
+      var desc = document.createElement("div");
+      desc.className = "item-desc";
+      desc.textContent = it.desc;
+
+      li.appendChild(name);
+      li.appendChild(price);
+      li.appendChild(desc);
+      ul.appendChild(li);
+    });
+
+    section.appendChild(ul);
+    menuEl.appendChild(section);
+    sectionEls[cat] = section;
+
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip";
+    chip.textContent = cat;
+    chip.setAttribute("role", "tab");
+    chip.setAttribute("aria-current", i === 0 ? "true" : "false");
+    chip.dataset.target = id;
+    chip.addEventListener("click", function () {
+      var bar = document.querySelector(".bar");
+      var top = section.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight - 10;
+      window.scrollTo({ top: top, behavior: "smooth" });
+      setActive(chip);
+    });
+    chipsEl.appendChild(chip);
+  });
+
+  var chips = Array.prototype.slice.call(chipsEl.children);
+  function setActive(chip) {
+    chips.forEach(function (c) {
+      c.setAttribute("aria-current", c === chip ? "true" : "false");
+    });
+  }
+
+  /* تظليل القسم اللي انت واقف عنده */
+  var ticking = false;
+  function syncChip() {
+    ticking = false;
+    var barH = document.querySelector(".bar").offsetHeight;
+    var best = null;
+    categories.forEach(function (cat) {
+      var s = sectionEls[cat];
+      if (s.style.display === "none") return;
+      if (s.getBoundingClientRect().top - barH - 40 <= 0) best = cat;
+    });
+    if (!best) best = categories.filter(function (c) { return sectionEls[c].style.display !== "none"; })[0];
+    var chip = chips.filter(function (c) { return c.textContent === best; })[0];
+    if (chip && chip.getAttribute("aria-current") !== "true") setActive(chip);
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(syncChip); }
+  }, { passive: true });
+
+  /* البحث */
+  function norm(s) {
+    return (s || "")
+      .toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  qEl.addEventListener("input", function () {
+    var q = norm(qEl.value);
+    var any = false;
+
+    categories.forEach(function (cat) {
+      var section = sectionEls[cat];
+      var lis = section.querySelectorAll("li.item");
+      var shown = 0;
+
+      lis.forEach(function (li) {
+        var text = norm(li.textContent);
+        var hit = !q || text.indexOf(q) !== -1;
+        li.style.display = hit ? "" : "none";
+        if (hit) shown++;
+      });
+
+      section.style.display = shown ? "" : "none";
+      if (shown) any = true;
+    });
+
+    emptyEl.classList.toggle("on", !any);
+    if (q) syncChip();
+  });
+})();
+</script>
+</body>
+</html>
